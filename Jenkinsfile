@@ -3,7 +3,6 @@ pipeline {
 
     environment {
         SCANNER_HOME = tool 'sonar-scanner'
-        NVD_API_KEY = credentials('nvd-api-key')   // Jenkins secret text credential
     }
 
     tools {
@@ -77,8 +76,8 @@ pipeline {
         stage('Push image to Hub') {
             steps {
                 script {
-                    withCredentials([string(credentialsId: 'dockerhub-pwd', variable: 'dockerhubpwd')]) {
-                        sh 'docker login -u jaysonawane1756 -p ${dockerhubpwd}'
+                    withCredentials([string(credentialsId: 'dockerhub-pwd', variable: 'DOCKERHUB_PWD')]) {
+                        sh 'docker login -u jaysonawane1756 -p $DOCKERHUB_PWD'
                         sh 'docker push jaysonawane1756/ekart:latest'
                     }
                 }
